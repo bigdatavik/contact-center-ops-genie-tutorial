@@ -1,0 +1,38 @@
+# Databricks Asset Bundle - Genie Room Tutorial (Contact Center Operations & SLAs)
+# Configured for fevm staging (local only; do not commit).
+# Deploy-only: use "databricks bundle deploy --target staging --profile fevm" to deploy the job.
+# Do not run the job from CI; run it manually in the workspace after deploy.
+
+bundle:
+  name: contact-center-ops-genie-tutorial
+
+workspace:
+  host: https://fevm-serverless-mwelio-humana.cloud.databricks.com
+  profile: fevm
+
+variables:
+  environment:
+    description: "Environment (staging or dev)"
+    default: staging
+
+targets:
+  staging:
+    mode: development
+    default: true
+    variables:
+      environment: staging
+    workspace:
+      host: https://fevm-serverless-mwelio-humana.cloud.databricks.com
+      profile: fevm
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/staging
+
+resources:
+  jobs:
+    contact_center_ops_genie_room_setup:
+      name: contact_center_ops_genie_room_setup_${var.environment}
+      description: "Genie Room Tutorial - Contact Center Operations & SLAs (deploy only; run manually)"
+      tasks:
+        - task_key: run_genie_setup
+          notebook_task:
+            notebook_path: ./One_Notebook_Genie_Room_Setup.py
+          timeout_seconds: 900
