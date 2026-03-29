@@ -461,14 +461,8 @@ measures:
 
 ---
 
-## Related Genie Spaces
+## Scope and follow-on topics
 
-This space is optimized for **operational SLAs and volume (§9 in the strategy)**. Related capability areas:
+This tutorial focuses on **contact center operations and SLA-style metrics** (volume, ASA, abandons, service level, handle time) over queues, sites, and channels.
 
-| Area | Recommended Space |
-|------|-------------------|
-| Journey/IVR/containment | §11 - Journey & Digital Analytics |
-| Agent/WFM scorecards | §10 - Agent Performance & WFM |
-| Quality/experience surveys | Separate Quality/Experience space |
-
-Use **sibling Genie spaces** when questions primarily need journey analytics, digital containment, or QM/agent WFM detail.
+Adjacent areas—**journey and IVR/containment**, **agent performance and WFM scorecards**, **quality and experience surveys**—deserve their own data models and Genie spaces. We plan to cover those in separate posts; this guide does not prescribe how to split spaces for a production org.
